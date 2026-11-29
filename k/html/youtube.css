@@ -150,7 +150,7 @@ body {
 
 /* MOBILE */
 
-@media (max-width: 650px) {
+@media (max-width: 650px) {}
   .niitbox {
     grid-template-columns: 1fr;
     gap: 20px;

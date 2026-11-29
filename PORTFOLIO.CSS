@@ -1,0 +1,1214 @@
+body {
+  margin: 0;
+  background: #1E1F21;
+  overflow-x: hidden;
+}
+
+:root {
+  --orange: rgb(255, 90, 31);
+  --gray: #b4b4b4;
+  --line: rgba(255, 255, 255, 0.1);
+}
+
+.desktop1,
+.desktop2,
+.desktop3,
+.desktop4,
+.desktop5 {
+  height: 100vh;
+  position: relative;
+}
+
+
+/* ---------- Slide 1 (өөрчлөөгүй) ---------- */
+
+.desktop1 {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, #000 100%),
+    #1E1F21 url("back1.png") right top / auto 100% no-repeat;
+}
+
+.title {
+  font-family: "Praise", cursive;
+  color: #b4b4b4;
+  transform: translateY(-5.21vw) rotate(-30deg);
+}
+
+.title p {
+  line-height: 1;
+}
+
+.maintxt {
+  font-size: 18.23vw;
+  margin: 2.6vw 0 0 0;
+}
+
+.maintxt .n {
+  color: #FF5A1F;
+}
+
+.porttxt {
+  font-size: 10.42vw;
+  margin: -2.08vw 0 0 0;
+}
+
+.who {
+  width: fit-content;
+  margin: 7.81vw auto 0;
+  text-align: right;
+  font-family: "Stick No Bills", sans-serif;
+  transform: translateX(10.42vw);
+}
+
+.name {
+  font-size: 4.69vw;
+  color: rgb(255, 90, 31);
+  margin: 0;
+  line-height: 1;
+}
+
+.developer {
+  font-size: 1.56vw;
+  margin: 0;
+  color: #b4b4b4;
+}
+
+.content {
+  background: #0d0d0e;
+}
+
+
+/* ---------- Menu ---------- */
+
+.menu {
+  position: sticky;
+  top: 1.04vw;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.56vw;
+  width: fit-content;
+  margin: 0 auto;
+  padding-inline: 0 1.56vw;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 0.83vw;
+  color: #b4b4b4;
+  background-color: #1f1e1f;
+  border: solid rgb(255, 90, 31) 2px;
+  border-radius: 2.6vw;
+}
+
+.menu p {
+  margin: 0;
+  padding: 0.78vw 0;
+}
+
+.menu a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: rgb(255, 90, 31);
+}
+
+.fa-bars {
+  font-size: 1.04vw;
+  color: rgb(255, 90, 31);
+}
+
+.men i {
+  margin-right: 0.16vw;
+  margin-left: 0.78vw;
+}
+
+
+/* ---------- Слайд 2, 3-т хамтдаа ашиглах ---------- */
+
+/* "01 — ABOUT" гэсэн жижиг шошго */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.83vw;
+  margin: 0 0 0.3vw;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 1.04vw;
+  letter-spacing: 0.3em;
+  color: var(--orange);
+}
+
+.eyebrow::after {
+  content: "";
+  width: 2.6vw;
+  height: 1px;
+  background: var(--orange);
+}
+
+/* Script гарчиг: саарал + улбар шар */
+.section-title {
+  font-family: "Praise", cursive;
+  font-size: 6.25vw;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--gray);
+  margin: 0 0 1.56vw;
+  white-space: nowrap;
+}
+
+.section-title span {
+  color: var(--orange);
+}
+
+/* Ард байгаа том хүрээтэй "01", "02" тоо */
+.bg-number {
+  position: absolute;
+  z-index: 0;
+  right: -2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 38vw;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ---------- Слайд 2 — About me ---------- */
+
+.desktop2 {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  /* Зураг хэрэггүй — зөвхөн CSS. Онгоцны зургаа буцааж тавих бол:
+     background: radial-gradient(ellipse at center, transparent 50%, #000 100%),
+                 #1E1F21 url("back2.jpg") right top / auto 100% no-repeat;
+     тэгээд доорх .skills::before, .skills::after-ийг устга. */
+  background: radial-gradient(ellipse at 30% 40%, #232425 0%, #151515 70%);
+
+  /* Icon-ууд онгоцны шугам дээр яг таарахгүй бол эдгээр 3 утгыг л өөрчил */
+  --trail-angle: -39deg;   /* шугамын налуу */
+  --trail-right: 45vh;     /* онгоцны сүүл баруун захаас хэр зайтай */
+  --trail-top: 29vh;       /* онгоцны сүүл дээд захаас хэр зайтай */
+}
+
+.about-left {
+  position: relative;
+  z-index: 2;
+  margin-left: 10.42vw;
+  max-width: 31vw;
+}
+
+.aboutme {
+  margin: 0;
+  padding-left: 1.25vw;
+  border-left: 2px solid var(--orange);
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+
+.aboutme b {
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.stats {
+  display: flex;
+  gap: 2.6vw;
+  margin-top: 2.6vw;
+}
+
+.stat strong {
+  display: block;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 3.65vw;
+  font-weight: 500;
+  line-height: 1;
+  color: #e8e8e8;
+}
+
+.stat small {
+  display: block;
+  margin-top: 0.42vw;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78vw;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+/*
+  Skill icon-ууд онгоцны утаан мөр дээр.
+  Зураг өндрөөрөө (auto 100%) томордог тул энд vh ашигласан —
+  ингэснээр ямар ч дэлгэц дээр шугамаасаа салахгүй.
+*/
+.skills {
+  position: absolute;
+  z-index: 1;
+  right: var(--trail-right);
+  top: var(--trail-top);
+  box-sizing: border-box;
+  width: 56vh;
+  height: 0;
+  padding-right: 8vh;           /* онгоцны ойролцоо зай үлдээнэ */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform-origin: right center;
+  transform: rotate(var(--trail-angle));
+}
+
+/* CSS-ээр зурсан онгоцны шугам */
+.skills::before {
+  content: "";
+  position: absolute;
+  left: -130%;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%) scaleX(var(--trail, 1));   /* --trail: JS зурна */
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, var(--orange) 70%);
+  box-shadow: 0 0 18px rgba(255, 90, 31, 0.6);
+}
+
+/* Шугамын төгсгөлийн гэрэлтэй цэг (онгоц) */
+.skills::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: var(--plane, 1);
+  transform: translateY(-50%) scale(var(--plane, 1));
+  background: #ffffff;
+  box-shadow: 0 0 20px #ffffff;
+}
+
+.skill {
+  position: relative;
+  flex: none;
+  width: 6.5vh;
+  height: 6.5vh;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 3vh;
+  color: var(--gray);
+  background: rgba(20, 20, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transform: rotate(calc(var(--trail-angle) * -1));   /* icon-ыг босоо байлгана */
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, scale 0.3s;
+}
+
+.skill:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 0.6vh rgba(255, 90, 31, 0.15);
+  scale: 1.15;
+}
+
+/* Hover хийхэд нэр нь доор гарч ирнэ */
+.skill::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 1vh);
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 1.5vh;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--orange);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.skill:hover::after {
+  opacity: 1;
+}
+
+
+/* ---------- Слайд 3 — Education ---------- */
+
+.desktop3 {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse at 30% 40%, #232425 0%, #151515 70%);
+}
+
+.edu-wrap {
+  position: relative;
+  z-index: 2;
+  margin-left: 10.42vw;
+  width: 36vw;
+}
+
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.1vw;
+}
+
+/* Босоо шугам */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: calc(0.42vw - 1px);
+  top: 1.5vw;
+  bottom: 1.5vw;
+  width: 2px;
+  transform: scaleY(var(--line, 1));   /* --line: scroll хийхэд JS зурна */
+  transform-origin: top;
+  background: linear-gradient(var(--orange), rgba(255, 90, 31, 0.1));
+}
+
+.t-item {
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.25vw 1.56vw;
+  margin-bottom: 1.04vw;
+  border-radius: 1.04vw;
+  background: rgba(30, 31, 33, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  font-family: "Oswald", sans-serif;
+}
+
+.t-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Шугам дээрх цэг */
+.t-item::before {
+  content: "";
+  position: absolute;
+  left: -2.1vw;
+  top: 1.5vw;
+  box-sizing: border-box;
+  width: 0.83vw;
+  height: 0.83vw;
+  border-radius: 50%;
+  background: #1E1F21;
+  border: 2px solid var(--orange);
+}
+
+/* Одоогийнх нь цохилно */
+.t-item.current::before {
+  background: var(--orange);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6); }
+  100% { box-shadow: 0 0 0 0.73vw rgba(255, 90, 31, 0); }
+}
+
+.t-item:hover {
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+.t-year {
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 1.15vw;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+}
+
+.t-school {
+  margin: 0.2vw 0 0.1vw;
+  font-size: 1.56vw;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.t-degree {
+  margin: 0;
+  font-size: 1.04vw;
+  font-weight: 300;
+  color: var(--gray);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42vw;
+  margin-top: 0.73vw;
+}
+
+.tags span {
+  padding: 0.21vw 0.63vw;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 0.73vw;
+  letter-spacing: 0.05em;
+  color: #8a8a8a;
+}
+
+/* "Электроник → Програм хангамж" */
+.pivot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52vw;
+  margin-top: 0.73vw;
+  padding: 0.42vw 0.73vw;
+  border-radius: 0.63vw;
+  background: rgba(255, 90, 31, 0.1);
+  font-size: 0.83vw;
+  color: var(--orange);
+}
+
+.pivot s {
+  color: #8a8a8a;
+}
+
+
+/* ---------- Слайд 4 — Experience (хэвтээ scroll) ---------- */
+
+.desktop4 {
+  overflow-x: auto;                 /* JS ажиллахгүй үед гараар гүйлгэнэ */
+  overflow-y: hidden;
+  background: radial-gradient(ellipse at 30% 40%, #232425 0%, #151515 70%);
+}
+
+.desktop4.is-horizontal {
+  overflow: hidden;                 /* JS ажиллавал scroll-оор хөдөлнө */
+}
+
+.exp-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4.17vw;
+  width: max-content;
+  height: 100%;
+  padding: 0 10.42vw;
+  box-sizing: border-box;
+}
+
+.exp-intro {
+  flex: none;
+  width: max-content;               /* гарчгийн уртаар өргөсөнө — card-тай давхцахгүй */
+}
+
+.exp-lead {
+  margin: 0;
+  max-width: 24vw;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+
+.exp-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.63vw;
+  margin: 2.6vw 0 0;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 1.04vw;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+}
+
+.exp-hint i {
+  color: var(--orange);
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% { transform: translateX(0.6vw); }
+}
+
+/* Card-уудыг холбосон хэвтээ шугам */
+.exp-cards {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2.6vw;
+  padding-top: 3.2vw;
+}
+
+.exp-cards::before {
+  content: "";
+  position: absolute;
+  top: calc(0.415vw - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: scaleX(var(--line, 1));    /* --line: scroll хийхэд JS зурна */
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--orange), rgba(255, 90, 31, 0.15));
+}
+
+.exp-card {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 28vw;
+  padding: 2.08vw;
+  border-radius: 1.04vw;
+  background: rgba(30, 31, 33, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  font-family: "Oswald", sans-serif;
+  transition: border-color 0.3s;
+}
+
+.exp-card.featured {
+  width: 36vw;
+}
+
+.exp-card:hover {
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+/* Шугам дээрх цэг */
+.exp-card::before {
+  content: "";
+  position: absolute;
+  top: -3.2vw;
+  left: 2.08vw;
+  box-sizing: border-box;
+  width: 0.83vw;
+  height: 0.83vw;
+  border-radius: 50%;
+  background: #1E1F21;
+  border: 2px solid var(--orange);
+}
+
+.exp-card.current::before {
+  background: var(--orange);
+  animation: pulse 2s infinite;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.exp-year {
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 3.13vw;
+  font-weight: 500;
+  line-height: 1;
+  color: #e8e8e8;
+}
+
+.exp-year em {
+  font-family: "Oswald", sans-serif;
+  font-style: normal;
+  font-size: 0.6em;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.exp-num {
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 1.04vw;
+  letter-spacing: 0.2em;
+  color: #5a5a5a;
+}
+
+.exp-company {
+  margin: 1.25vw 0 0.2vw;
+  font-size: 1.88vw;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.exp-role {
+  margin: 0;
+  font-size: 0.94vw;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.exp-desc {
+  margin: 1.04vw 0 0;
+  font-size: 1.1vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+/* "700+" том тоо */
+.exp-stat {
+  display: flex;
+  align-items: center;
+  gap: 1.04vw;
+  margin-top: 1.25vw;
+  padding: 1.04vw 1.46vw;
+  border-radius: 0.83vw;
+  background: rgba(255, 90, 31, 0.1);
+}
+
+.exp-stat strong {
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 4.69vw;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.exp-stat small {
+  font-size: 0.94vw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d2d2d2;
+}
+
+/* Доод талын явцын зураас */
+.exp-progress {
+  position: absolute;
+  z-index: 2;
+  left: 10.42vw;
+  right: 10.42vw;
+  bottom: 3.65vw;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.exp-progress span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+
+/* ---------- Слайд 5 — Community (нийгмийн идэвх) ---------- */
+
+.desktop5 {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse at 30% 40%, #232425 0%, #151515 70%);
+}
+
+.comm-left {
+  position: relative;
+  z-index: 2;
+  margin-left: 10.42vw;
+  width: 38vw;
+}
+
+.comm-lead {
+  margin: 0;
+  max-width: 30vw;
+  padding-left: 1.25vw;
+  border-left: 2px solid var(--orange);
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+
+.comm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25vw;
+  margin-top: 2.08vw;
+}
+
+.comm-card {
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.56vw;
+  border-radius: 1.04vw;
+  background: rgba(30, 31, 33, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  font-family: "Oswald", sans-serif;
+  transition: border-color 0.3s;
+}
+
+.comm-card:hover {
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+.comm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.88vw;
+  color: var(--orange);
+}
+
+/* Хөгжмийн эквалайзер (CSS-ээр) */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.21vw;
+  height: 1.56vw;
+}
+
+.eq i {
+  width: 0.26vw;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--orange);
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
+}
+
+.eq i:nth-child(2) { animation-delay: -0.4s; }
+.eq i:nth-child(3) { animation-delay: -0.7s; }
+.eq i:nth-child(4) { animation-delay: -0.2s; }
+.eq i:nth-child(5) { animation-delay: -0.55s; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+
+.comm-title {
+  margin: 0.83vw 0 0.63vw;
+  font-size: 1.56vw;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.comm-text {
+  margin: 0;
+  font-size: 1.04vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+.comm-stats {
+  display: flex;
+  gap: 1.88vw;
+}
+
+.comm-stats strong {
+  display: block;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 2.6vw;
+  font-weight: 500;
+  line-height: 1;
+  color: #e8e8e8;
+}
+
+.comm-stats small {
+  display: block;
+  margin-top: 0.26vw;
+  font-size: 0.73vw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.instruments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42vw;
+  margin-top: 1.04vw;
+}
+
+.instruments span {
+  padding: 0.21vw 0.63vw;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 0.78vw;
+  letter-spacing: 0.05em;
+  color: #8a8a8a;
+}
+
+.instruments .main {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.instruments em {
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.award {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.63vw;
+  margin-top: 1.04vw;
+  padding: 0.73vw 0.94vw;
+  border-radius: 0.63vw;
+  background: rgba(255, 90, 31, 0.1);
+  font-size: 0.89vw;
+  line-height: 1.5;
+  color: var(--orange);
+}
+
+.award i {
+  margin-top: 0.2vw;
+}
+
+/* Гитарын хүзүү */
+.fretboard {
+  position: absolute;
+  z-index: 1;
+  right: -6vw;
+  top: 50%;
+  width: 52vw;
+  margin-top: -7vw;
+  transform: rotate(-10deg);
+}
+
+.fretboard svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.fb-wood {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+.fb-frets line {
+  stroke: #3a3a3c;
+  stroke-width: 3;
+}
+
+.fb-frets .fb-nut {
+  stroke: #6a6a6a;
+  stroke-width: 8;
+}
+
+.fb-dots circle {
+  fill: rgba(255, 255, 255, 0.08);
+}
+
+.string {
+  fill: none;
+  stroke: #d6d6d6;
+  stroke-linecap: round;
+  transition: stroke 0.6s;
+}
+
+.string.wound {
+  stroke: #c9a27a;               /* ороосон утас — хүрэл өнгө */
+}
+
+.string.is-plucked {
+  stroke: var(--orange);
+  transition: none;
+  filter: drop-shadow(0 0 6px rgba(255, 90, 31, 0.8));
+}
+
+.fb-ui {
+  display: flex;
+  align-items: center;
+  gap: 1.25vw;
+  margin: 1.25vw 0 0 2vw;
+}
+
+.fb-hint {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.89vw;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: #8a8a8a;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52vw;
+  padding: 0.42vw 0.94vw;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 0.89vw;
+  letter-spacing: 0.2em;
+  color: var(--gray);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.sound-toggle:hover,
+.sound-toggle.is-on {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+
+/* ---------- Footer — Холбоо барих ---------- */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0e;
+  font-family: "Oswald", sans-serif;
+}
+
+.footer-inner {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Гүйдэг тууз */
+.marquee {
+  margin: 4.17vw -2vw 0;
+  padding: 0.73vw 0;
+  overflow: hidden;
+  background: var(--orange);
+  transform: rotate(-2deg);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 4.17vw;
+  font-weight: 600;
+  line-height: 1;
+  color: #0d0d0e;
+}
+
+.marquee-track span {
+  padding: 0 1.56vw;
+}
+
+.marquee-track .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0d0d0e;
+}
+
+.marquee-track b {
+  width: 0.94vw;
+  height: 0.94vw;
+  border-radius: 50%;
+  background: #0d0d0e;
+}
+
+.footer-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 4.17vw;
+  align-items: center;
+  padding: 5.21vw 10.42vw 3.13vw;
+}
+
+.footer-text {
+  margin: 0;
+  max-width: 26vw;
+  padding-left: 1.25vw;
+  border-left: 2px solid var(--orange);
+  font-size: 1.35vw;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+
+/* Холбоо барих мөрүүд */
+.contact-list {
+  border-top: 1px solid var(--line);
+}
+
+.contact-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10vw 1fr auto;
+  align-items: center;
+  padding: 1.46vw 1.25vw;
+  border-bottom: 1px solid var(--line);
+  color: #e8e8e8;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+/* Hover хийхэд доороос улбар шар өнгө дүүрнэ */
+.contact-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--orange);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.contact-row:hover::before {
+  transform: scaleY(1);
+}
+
+.contact-row > * {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s, transform 0.4s;
+}
+
+.contact-row:hover > * {
+  color: #0d0d0e;
+}
+
+.contact-label {
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 0.94vw;
+  letter-spacing: 0.3em;
+  color: #8a8a8a;
+}
+
+.contact-row.is-copied .contact-label {
+  color: var(--orange);
+}
+
+.contact-value {
+  font-size: 2.6vw;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.contact-icon {
+  font-size: 1.46vw;
+  color: var(--orange);
+}
+
+.contact-arrow {
+  transform: rotate(-45deg);
+}
+
+.contact-row:hover .contact-arrow {
+  transform: rotate(0deg);
+}
+
+/* Доод мөр */
+.footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.56vw 10.42vw;
+  border-top: 1px solid var(--line);
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 0.94vw;
+  letter-spacing: 0.2em;
+  color: #8a8a8a;
+}
+
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52vw;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.to-top:hover {
+  color: var(--orange);
+}
+
+/* Том нэр */
+.footer-bigname {
+  margin: 0 0 -3.5vw;
+  font-family: "Stick No Bills", sans-serif;
+  font-size: 19vw;
+  font-weight: 700;
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 90, 31, 0.4);
+  user-select: none;
+}
+
+
+/* ---------- Ачаалах дэлгэц ---------- */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 4vw 2vw 0;
+  background: #0d0d0e;
+  font-family: "Stick No Bills", sans-serif;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.loader-count {
+  font-size: 14vw;
+}
+
+.loader-pct {
+  font-size: 4vw;
+  margin-bottom: 1.5vw;
+  color: var(--gray);
+}
+
+
+/* ---------- Өөрийн cursor (зөвхөн хулганатай компьютер дээр) ---------- */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 90, 31, 0.6);
+  transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.cursor-ring.is-hover {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(255, 90, 31, 0.1);
+  border-color: var(--orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button {
+    cursor: none;
+  }
+  body.has-cursor .cursor-dot,
+  body.has-cursor .cursor-ring {
+    display: block;
+  }
+}

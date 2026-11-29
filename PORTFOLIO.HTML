@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O. Khuslen — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Praise&family=Stick+No+Bills:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.css">
+  <link rel="stylesheet" href="PORTFOLIO.CSS">
+</head>
+<body>
+
+  <!-- ========== Ачаалах дэлгэц (0% → 100%) ========== -->
+  <div class="loader">
+    <span class="loader-count">0</span><span class="loader-pct">%</span>
+  </div>
+  <!-- Аюулгүй байдал: JS ажиллахгүй бол 8 секундын дараа ачаалах дэлгэц өөрөө алга болно -->
+  <script>setTimeout(() => document.querySelector('.loader')?.remove(), 8000);</script>
+
+  <!-- ========== Өөрийн cursor ========== -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ========== SLIDE 1 ========== -->
+  <div class="desktop1" id="front">
+    <div class="title">
+      <p class="maintxt">MAI<span class="n">N</span></p>
+      <p class="porttxt">PORTFOLIO</p>
+    </div>
+    <div class="who">
+      <p class="name">O. KHUSLEN</p>
+      <p class="developer">JUNIOR DEVELOPER</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="menu">
+      <a href="#front" class="men"><p><i class="fa-solid fa-bars"></i></p></a>
+      <a href="#about" class="about">ABOUT ME</a>
+      <a href="#edu" class="edu">EDUCATION</a>
+      <a href="#exp" class="exp">EXPERIENCE</a>
+      <a href="#community" class="vol">COMMUNITY INVOLVEMENT</a>
+      <a href="#contact" class="contact">CONTACT</a>
+    </div>
+
+    <!-- ========== SLIDE 2 — ABOUT ========== -->
+    <div class="desktop2" id="about">
+      <div class="bg-number">01</div>
+      <div class="about-left">
+        <p class="eyebrow">01 — ABOUT</p>
+        <h2 class="section-title">ABOUT <span>ME</span></h2>
+
+        <p class="aboutme">
+          Өмнөговь аймгийн <b>Даланзадгад</b> сумын харьяат.
+          Электроникийн инженерээр 3 жил суралцсаны дараа програм хангамж руу шилжиж,
+          одоо <b>Full-Stack хөгжүүлэгчээр</b> суралцаж байна.
+          <!-- Энэ өгүүлбэрийг өөрийнхөөрөө солиорой -->
+          Хэрэглэхэд ойлгомжтой, хурдан вэб бүтээх дуртай.
+        </p>
+
+        <div class="stats">
+          <!-- data-from: тоо хэдээс эхэлж гүйх вэ -->
+          <div class="stat"><strong data-from="2000">2026</strong><small>Full-Stack</small></div>
+          <div class="stat"><strong data-from="0">3</strong><small>жил инженерийн суурь</small></div>
+          <div class="stat"><strong data-from="0">6</strong><small>технологи</small></div>
+        </div>
+      </div>
+
+      <!-- Онгоцны утаан мөр дээр сууна (зүүн доороос онгоц руу) -->
+      <div class="skills">
+        <span class="skill" data-name="HTML"><i class="fa-brands fa-html5"></i></span>
+        <span class="skill" data-name="CSS"><i class="fa-brands fa-css3-alt"></i></span>
+        <span class="skill" data-name="JAVASCRIPT"><i class="fa-brands fa-js"></i></span>
+        <span class="skill" data-name="REACT"><i class="fa-brands fa-react"></i></span>
+        <span class="skill" data-name="NODE.JS"><i class="fa-brands fa-node-js"></i></span>
+        <span class="skill" data-name="FIGMA"><i class="fa-brands fa-figma"></i></span>
+      </div>
+    </div>
+
+    <!-- ========== SLIDE 3 — EDUCATION ========== -->
+    <div class="desktop3" id="edu">
+      <div class="bg-number">02</div>
+      <div class="edu-wrap">
+        <p class="eyebrow">02 — EDUCATION</p>
+        <h2 class="section-title">EDUCATIO<span>N</span></h2>
+
+        <ol class="timeline">
+          <li class="t-item current">
+            <span class="t-year">2026</span>
+            <h3 class="t-school">Индра Кибер Институт</h3>
+            <p class="t-degree">Full-Stack developer</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span>
+            </div>
+          </li>
+
+          <li class="t-item">
+            <span class="t-year">2021 – 2024</span>
+            <h3 class="t-school">Шинжлэх Ухаан, Технологийн Их Сургууль</h3>
+            <p class="t-degree">Электроникийн инженер</p>
+            <div class="pivot">3 жилийн дараа: <s>Электроник</s> <i class="fa-solid fa-arrow-right"></i> Програм хангамж</div>
+          </li>
+
+          <li class="t-item">
+            <span class="t-year">2009 – 2021</span>
+            <h3 class="t-school">Даланзадгад сумын 2-р сургууль</h3>
+            <p class="t-degree">Өмнөговь аймаг</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ========== SLIDE 4 — EXPERIENCE (хэвтээ scroll) ========== -->
+    <div class="desktop4" id="exp">
+      <div class="bg-number">03</div>
+
+      <div class="exp-track">
+        <div class="exp-intro">
+          <p class="eyebrow">03 — EXPERIENCE</p>
+          <h2 class="section-title">EXPERIENC<span>E</span></h2>
+          <p class="exp-lead">Арга хэмжээний чимэглэлээс барилгын цахилгаан хүртэл — 2021 оноос хойшхи ажлын замнал.</p>
+          <p class="exp-hint">SCROLL <i class="fa-solid fa-arrow-right"></i></p>
+        </div>
+
+        <div class="exp-cards">
+          <article class="exp-card">
+            <div class="exp-top">
+              <span class="exp-year">2021</span>
+              <span class="exp-num">01</span>
+            </div>
+            <h3 class="exp-company">Цагаан хад</h3>
+            <p class="exp-role">Улирлын ажилтан</p>
+            <p class="exp-desc">Амралтынхаа үеэр очиж ажилласан анхны ажлын туршлага.</p>
+            <div class="tags"><span>Анхны ажил</span></div>
+          </article>
+
+          <article class="exp-card featured">
+            <div class="exp-top">
+              <span class="exp-year">2022 – 2026</span>
+              <span class="exp-num">02</span>
+            </div>
+            <h3 class="exp-company">Miracle Wedding Entertainment</h3>
+            <p class="exp-role">Чимэглэлийн ахлах</p>
+            <p class="exp-desc">Хурим найр болон бүх төрлийн арга хэмжээнд оролцож, чимэглэлийн ажлыг ахалж гүйцэтгэсэн.</p>
+            <div class="exp-stat">
+              <strong><span data-count>700</span>+</strong>
+              <small>хурим, арга хэмжээ</small>
+            </div>
+            <div class="tags"><span>Чимэглэл</span><span>Хурим</span><span>Арга хэмжээ</span></div>
+          </article>
+
+          <article class="exp-card current">
+            <div clsass="exp-top">
+              <span class="exp-year">2026 – <em>ОДОО</em></span>
+              <span class="exp-num">03</span>
+            </div>
+            <h3 class="exp-company">Energy Castle Construction</h3>
+            <p class="exp-role">Цахилгаанчин</p>
+            <p class="exp-desc">Барилгын цахилгааны ажил хариуцан ажиллаж байна.</p>
+            <div class="tags"><span>Цахилгаан</span><span>Барилга</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Хэр зэрэг гүйлгэснийг харуулах зураас -->
+      <div class="exp-progress"><span></span></div>
+    </div>
+    <!-- ========== SLIDE 5 — COMMUNITY INVOLVEMENT (нийгмийн идэвх) ========== -->
+    <div class="desktop5" id="community">
+      <div class="bg-number">04</div>
+
+      <div class="comm-left">
+        <p class="eyebrow">04 — COMMUNITY</p>
+        <h2 class="section-title">COMMUNIT<span>Y</span></h2>
+        <p class="comm-lead">Урлагийн мэдрэмжтэй хөгжимчин. Тайзан дээр ч, тайзны ард ч бусдыг манлайлж чадах байхоо хха.</p>
+
+        <div class="comm-grid">
+          <article class="comm-card">
+            <div class="comm-head">
+              <i class="fa-solid fa-guitar"></i>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3 class="comm-title">Хөгжимчин</h3>
+            <div class="comm-stats">
+              <div><strong data-from="0">3</strong><small>хамтлагт тоглосон</small></div>
+              <div><strong data-from="0">4</strong><small>хөгжмийн зэмсэг</small></div>
+            </div>
+            <div class="instruments">
+              <span class="main">Guitar <em>үндсэн</em></span><span>Keyboard</span><span>Drums</span><span>Bass</span>
+            </div>
+          </article>
+
+          <article class="comm-card">
+            <div class="comm-head">
+              <i class="fa-solid fa-masks-theater"></i>
+            </div>
+            <h3 class="comm-title">Найруулагч</h3>
+            <p class="comm-text">ШУТИС-д 3-р курсээсээ эхлэн урлагийн тоглолт найруулсан.</p>
+            <div class="award">
+              <i class="fa-solid fa-trophy"></i>
+              <span>Оролцогч болон найруулагчаар үргэлж дээгүүр байр эзэлсэн</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Гитарын хүзүү: утсан дээгүүр хулганаа гүйлгэхэд чичирнэ -->
+      <div class="fretboard">
+        <svg viewBox="0 0 1000 260" aria-hidden="true">
+          <rect class="fb-wood" x="0" y="10" width="1000" height="240" rx="6"/>
+          <g class="fb-frets">
+            <line class="fb-nut" x1="4" y1="10" x2="4" y2="250"/>
+            <line x1="112.3" y1="10" x2="112.3" y2="250"/>
+            <line x1="218.2" y1="10" x2="218.2" y2="250"/>
+            <line x1="318.2" y1="10" x2="318.2" y2="250"/>
+            <line x1="412.6" y1="10" x2="412.6" y2="250"/>
+            <line x1="501.7" y1="10" x2="501.7" y2="250"/>
+            <line x1="585.8" y1="10" x2="585.8" y2="250"/>
+            <line x1="665.2" y1="10" x2="665.2" y2="250"/>
+            <line x1="740.1" y1="10" x2="740.1" y2="250"/>
+            <line x1="810.8" y1="10" x2="810.8" y2="250"/>
+            <line x1="877.5" y1="10" x2="877.5" y2="250"/>
+            <line x1="940.5" y1="10" x2="940.5" y2="250"/>
+          </g>
+          <g class="fb-dots">
+            <circle cx="268.2" cy="130" r="8"/>
+            <circle cx="457.1" cy="130" r="8"/>
+            <circle cx="625.5" cy="130" r="8"/>
+            <circle cx="775.5" cy="130" r="8"/>
+            <circle cx="970.2" cy="90" r="8"/>
+            <circle cx="970.2" cy="170" r="8"/>
+          </g>
+          <!-- data-freq: утас бүрийн нот (E A D G B E) -->
+          <g class="fb-strings">
+            <path class="string wound" data-freq="82.41"  d="M0 30 Q500 30 1000 30"   stroke-width="5"/>
+            <path class="string wound" data-freq="110.00" d="M0 70 Q500 70 1000 70"   stroke-width="4.2"/>
+            <path class="string wound" data-freq="146.83" d="M0 110 Q500 110 1000 110" stroke-width="3.4"/>
+            <path class="string"       data-freq="196.00" d="M0 150 Q500 150 1000 150" stroke-width="2.6"/>
+            <path class="string"       data-freq="246.94" d="M0 190 Q500 190 1000 190" stroke-width="2"/>
+            <path class="string"       data-freq="329.63" d="M0 230 Q500 230 1000 230" stroke-width="1.6"/>
+          </g>
+        </svg>
+
+        <div class="fb-ui">
+          <span class="fb-hint">Утсан дээгүүр хулганаа гүйлгээд үз</span>
+          <button class="sound-toggle" type="button">
+            <i class="fa-solid fa-volume-xmark"></i> <span>SOUND OFF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER — Холбоо барих ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+
+      <!-- Гүйдэг улбар шар тууз -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>LET'S WORK TOGETHER</span><b></b><span class="outline">GET IN TOUCH</span><b></b>
+          <span>LET'S WORK TOGETHER</span><b></b><span class="outline">GET IN TOUCH</span><b></b>
+          <span>LET'S WORK TOGETHER</span><b></b><span class="outline">GET IN TOUCH</span><b></b>
+          <span>LET'S WORK TOGETHER</span><b></b><span class="outline">GET IN TOUCH</span><b></b>
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-left">
+          <p class="eyebrow">05 — CONTACT</p>
+          <h2 class="section-title">CONTAC<span>T</span></h2>
+          <p class="footer-text">Хамтран ажиллах санал, асуух зүйл байвал холбогдоорой.</p>
+        </div>
+
+        <div class="contact-list">
+          <!-- Компьютер дээр дарвал дугаар хуулагдана, утсан дээр шууд залгана -->
+          <a class="contact-row" href="tel:+97695815142" data-copy="95815142">
+            <span class="contact-label">PHONE</span>
+            <span class="contact-value">9581 5142</span>
+            <i class="contact-icon fa-regular fa-copy"></i>
+          </a>
+          <a class="contact-row" href="https://www.instagram.com/okoo_kun/" target="_blank" rel="noopener">
+            <span class="contact-label">INSTAGRAM</span>
+            <span class="contact-value">@Okoo_kun</span>
+            <i class="contact-icon contact-arrow fa-solid fa-arrow-right"></i>
+          </a>
+          <!-- ↓↓↓ ЭНД ӨӨРИЙН FACEBOOK ПРОФАЙЛЫН ЛИНКЭЭ ТАВИНА ↓↓↓ -->
+          <a class="contact-row" href="
+https://www.facebook.com/share/1ZHAC2DcEM/" target="_blank" rel="noopener">
+            <span class="contact-label">FACEBOOK</span>
+            <span class="contact-value">Oko</span>
+            <i class="contact-icon contact-arrow fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>© 2026 O. KHUSLEN</span>
+        <span>JUNIOR DEVELOPER</span>
+        <a href="#front" class="to-top">BACK TO TOP <i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+
+      <!-- Доод талд том нэр -->
+      <p class="footer-bigname" aria-hidden="true">O. KHUSLEN</p>
+    </div>
+  </footer>
+
+  <!-- ========== Animation сангууд (үнэгүй) ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.min.js"></script>
+  <script src="ANIMATIONS.JS"></script>
+</body>
+</html>
