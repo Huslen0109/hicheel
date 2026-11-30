@@ -174,7 +174,7 @@ body {
   font-size: 38vw;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+  -webkit-text-stroke: 1px rgba(255, 255, 255);
   pointer-events: none;
   user-select: none;
 }
@@ -186,16 +186,11 @@ body {
   overflow: hidden;
   display: flex;
   align-items: center;
-  /* Зураг хэрэггүй — зөвхөн CSS. Онгоцны зургаа буцааж тавих бол:
-     background: radial-gradient(ellipse at center, transparent 50%, #000 100%),
-                 #1E1F21 url("back2.jpg") right top / auto 100% no-repeat;
-     тэгээд доорх .skills::before, .skills::after-ийг устга. */
   background: radial-gradient(ellipse at 30% 40%, #232425 0%, #151515 70%);
 
-  /* Icon-ууд онгоцны шугам дээр яг таарахгүй бол эдгээр 3 утгыг л өөрчил */
-  --trail-angle: -39deg;   /* шугамын налуу */
-  --trail-right: 45vh;     /* онгоцны сүүл баруун захаас хэр зайтай */
-  --trail-top: 29vh;       /* онгоцны сүүл дээд захаас хэр зайтай */
+  --trail-angle: -39deg;  
+  --trail-right: 45vh;    
+  --trail-top: 29vh;       
 }
 
 .about-left {
@@ -246,11 +241,6 @@ body {
   color: #8a8a8a;
 }
 
-/*
-  Skill icon-ууд онгоцны утаан мөр дээр.
-  Зураг өндрөөрөө (auto 100%) томордог тул энд vh ашигласан —
-  ингэснээр ямар ч дэлгэц дээр шугамаасаа салахгүй.
-*/
 .skills {
   position: absolute;
   z-index: 1;
@@ -259,7 +249,7 @@ body {
   box-sizing: border-box;
   width: 56vh;
   height: 0;
-  padding-right: 8vh;           /* онгоцны ойролцоо зай үлдээнэ */
+  padding-right: 8vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -267,7 +257,6 @@ body {
   transform: rotate(var(--trail-angle));
 }
 
-/* CSS-ээр зурсан онгоцны шугам */
 .skills::before {
   content: "";
   position: absolute;
@@ -275,7 +264,7 @@ body {
   right: 0;
   top: 50%;
   height: 3px;
-  transform: translateY(-50%) scaleX(var(--trail, 1));   /* --trail: JS зурна */
+  transform: translateY(-50%) scaleX(var(--trail, 1));  
   transform-origin: left center;
   background: linear-gradient(90deg, transparent, var(--orange) 70%);
   box-shadow: 0 0 18px rgba(255, 90, 31, 0.6);
