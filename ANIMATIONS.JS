@@ -1,8 +1,3 @@
-/* =========================================================
-   ANIMATIONS.JS
-   GSAP + ScrollTrigger + SplitText (бүгд үнэгүй) + Lenis
-   ========================================================= */
-
 const loaderEl = document.querySelector('.loader');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  background-color: #111;
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 6) 100%;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 1vw 0;
+}
+
+.title {
+  font-family: 'Anton', Impact, sans-serif;
+  margin-left: 3vw;
+  font-size: 3vw;
+}
+
+.menu {
+  display: flex;
+  font-size: small;
+  margin-left: auto;
+  gap: 3vw;
+  font-weight: 600;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.menu a:hover {
+  opacity: 0.6;
+}
+
+.icons {
+  display: flex;
+  gap: 2vw;
+  margin-left: 3vw;
+  margin-right: 3vw;
+}
+
+/* ---------- Slides ---------- */
+.slide {
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+}
+
+.zurag {
+  grid-column: 2 / 4;
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
+  background-color: #e67e22;
+}
+
+.text {
+  grid-column: 4 / 6;
+  padding-left: 3vw;
+}
+
+.name {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 3.5vw;
+}
+
+.name::after {
+  content: '';
+  display: block;
+  width: 3vw;
+  height: 3px;
+  background: white;
+  margin: 1.5vw 0;
+}
+
+.about {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Эхний slide: зурагтай том текст ---------- */
+#s1 .text {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 0;
+}
+
+#s1 .name {
+  font-size: 22vw;
+  line-height: 1;
+  background: url('goku.png') center / cover no-repeat, #e67e22;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#s1 .name::after {
+  margin: 1.5vw auto;
+}
+
+#s1 .about {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- 2-р slide: Ultra Instinct (дэлгэрэнгүй) ---------- */
+#s2 {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ард нь бүдэг харагдах босоо япон бичиг */
+#s2 .jp {
+  position: absolute;
+  right: 1vw;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  font-size: 12vh;
+  white-space: nowrap;
+  color: rgba(167, 139, 250, 0.08);
+  pointer-events: none;
+}
+
+#s2 .zurag {
+  height: 75vh;
+  background-image: url('gokussj.png');
+  background-color: #1a1033;
+  animation: aura 3s ease-in-out infinite;
+}
+
+/* зургийн эргэн тойронд гэрэлтэх нил ягаан аура */
+@keyframes aura {
+  0%, 100% { box-shadow: 0 0 50px rgba(139, 92, 246, 0.35); }
+  50%      { box-shadow: 0 0 110px rgba(139, 92, 246, 0.6); }
+}
+
+#s2 .text {
+  grid-column: 4 / 7;
+  padding: 0 8vw 0 3vw;
+}
+
+#s2 .label {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #a78bfa;
+  margin-bottom: 1vw;
+}
+
+#s2 .name {
+  font-size: 5vw;
+  line-height: 1;
+  background: linear-gradient(90deg, #ffffff, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#s2 .name::after {
+  background: #a78bfa;
+}
+
+/* ---------- ULTRA INSTINCT цахилгаан ---------- */
+.ui-title {
+  position: relative;
+}
+
+.ui-title .name {
+  position: relative;
+  z-index: 1;
+  animation: ui-glow 2.4s infinite;
+}
+
+.bolt {
+  position: absolute;
+  top: -50px;
+  left: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 100px);
+  pointer-events: none;
+}
+
+.bolt-back  { z-index: 0; }  /* үсгийн ард */
+.bolt-front { z-index: 2; }  /* үсгийн өмнө */
+
+/* үсэг өөрөө гэрэлтэж, хааяа анивчина */
+@keyframes ui-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6)); }
+  45%      { filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.95)); }
+  48%      { filter: drop-shadow(0 0 2px rgba(167, 139, 250, 0.3)); }
+  51%      { filter: drop-shadow(0 0 22px rgba(196, 181, 253, 1)); }
+  60%      { filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.7)); }
+}
+
+#s2 .about p {
+  margin: 0 0 1em;
+}
+
+#s2 .stats {
+  display: flex;
+  gap: 3vw;
+  margin: 1.5vw 0;
+  padding: 1.2vw 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#s2 .stats div {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#s2 .stats span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 4px;
+}
+
+/* Гокугийн хувирлууд */
+#s2 .forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#s2 .forms span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#s2 .forms .active {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.15);
+  color: white;
+}
+
+/* ---------- Бусад slide-ийн зураг ---------- */
+#s3 .zurag { background-image: url('vegeta.jpg'); }
+#s4 .zurag { background-image: url('gohan.jpg'); }
+#s5 .zurag { background-image: url('trunks.jpg'); }
+#s6 .zurag { background-image: url('piccolo.jpg'); }
