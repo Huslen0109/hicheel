@@ -22,6 +22,30 @@
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
+  <!-- ========== Burger цэс (зөвхөн таблет, гар утсан дээр харагдана) ========== -->
+  <button class="burger" type="button" aria-label="Цэс нээх" aria-expanded="false" aria-controls="mobile-nav">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" data-lenis-prevent>
+    <div class="mnav-links">
+      <p class="mnav-label">MENU</p>
+      <a href="#front"><em>00</em>HOME</a>
+      <a href="#about"><em>01</em>ABOUT ME</a>
+      <a href="#edu"><em>02</em>EDUCATION</a>
+      <a href="#exp"><em>03</em>EXPERIENCE</a>
+      <a href="#community"><em>04</em>COMMUNITY</a>
+      <a href="#contact"><em>05</em>CONTACT</a>
+    </div>
+    <div class="mnav-foot">
+      <a href="tel:+97695815142">9581 5142</a>
+      <div class="mnav-social">
+        <a href="https://www.instagram.com/okoo.kun/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1ZHAC2DcEM/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </nav>
+
   <!-- ========== SLIDE 1 ========== -->
   <div class="desktop1" id="front">
     <div class="title">
@@ -151,7 +175,7 @@
           </article>
 
           <article class="exp-card current">
-            <div clsass="exp-top">
+            <div class="exp-top">
               <span class="exp-year">2026 – <em>ОДОО</em></span>
               <span class="exp-num">03</span>
             </div>
@@ -243,7 +267,7 @@
         </svg>
 
         <div class="fb-ui">
-          <span class="fb-hint">Утсан дээгүүр хулганаа гүйлгээд үз</span>
+          <span class="fb-hint"><span class="hint-mouse">Утсан дээгүүр хулганаа гүйлгээд үз</span><span class="hint-touch">Утсан дээгүүр хуруугаа гүйлгээд үз</span></span>
           <button class="sound-toggle" type="button">
             <i class="fa-solid fa-volume-xmark"></i> <span>SOUND OFF</span>
           </button>
@@ -282,8 +306,7 @@
             <span class="contact-value">@Okoo_kun</span>
             <i class="contact-icon contact-arrow fa-solid fa-arrow-right"></i>
           </a>
-          <a class="contact-row" href="
-https://www.facebook.com/share/1ZHAC2DcEM/" target="_blank" rel="noopener">
+          <a class="contact-row" href="https://www.facebook.com/share/1ZHAC2DcEM/" target="_blank" rel="noopener">
             <span class="contact-label">FACEBOOK</span>
             <span class="contact-value">Oko</span>
             <i class="contact-icon contact-arrow fa-solid fa-arrow-right"></i>
@@ -306,5 +329,32 @@ https://www.facebook.com/share/1ZHAC2DcEM/" target="_blank" rel="noopener">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.min.js"></script>
   <script src="ANIMATIONS.JS"></script>
+
+  <!-- ========== Burger цэс нээх / хаах ========== -->
+  <script>
+    (() => {
+      const burger = document.querySelector('.burger');
+      const nav = document.querySelector('.mobile-nav');
+      if (!burger || !nav) return;
+
+      const setOpen = (open) => {
+        document.documentElement.classList.toggle('nav-open', open);
+        burger.setAttribute('aria-expanded', open);
+        burger.setAttribute('aria-label', open ? 'Цэс хаах' : 'Цэс нээх');
+        nav.setAttribute('aria-hidden', !open);
+        nav.inert = !open;
+      };
+
+      setOpen(false);
+      burger.addEventListener('click', () => setOpen(!document.documentElement.classList.contains('nav-open')));
+
+      // Холбоос дармагц цэс хаагдаж, тухайн хэсэг рүү очно
+      nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+      // Esc товч, эсвэл дэлгэц томорвол цэсийг хаана
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      matchMedia('(min-width: 1025px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    })();
+  </script>
 </body>
 </html>

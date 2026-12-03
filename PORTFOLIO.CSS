@@ -1067,7 +1067,7 @@ body {
 }
 
 .contact-row.is-copied .contact-label {
-  color: var(--orange);
+  color: var(--orange);  
 }
 
 .contact-value {
@@ -1200,4 +1200,861 @@ body {
   body.has-cursor .cursor-ring {
     display: block;
   }
+}
+
+
+/* =========================================================
+   RESPONSIVE — Таблет (≤1024px) ба гар утас (≤600px)
+   Desktop (1025px+) дээрх харагдах байдал огт өөрчлөгдөхгүй.
+   ========================================================= */
+
+/* Burger товч ба гар утасны цэс — desktop дээр нуугдана */
+.burger,
+.mobile-nav {
+  display: none;
+}
+
+/* Гитарын заавар: хулганатай бол "хулганаа", мэдрэгчтэй дэлгэц бол "хуруугаа" */
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+
+
+/* ---------- ТАБЛЕТ + ГАР УТАС (≤1024px) ---------- */
+
+@media (max-width: 1024px) {
+
+  /* ===== Цэс → Burger ===== */
+
+  .menu {
+    display: none;
+  }
+
+  .burger {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 960;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    background: #1f1e1f;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--orange);
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.3s;
+  }
+
+  .burger span:nth-child(2) {
+    width: 14px;
+    justify-self: end;
+    background: var(--gray);
+  }
+
+  /* Нээгдэхэд ✕ болно */
+  html.nav-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  html.nav-open .burger span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+  html.nav-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Цэс нээлттэй үед ард нь гүйлгэхгүй */
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
+  }
+
+  /* Бүтэн дэлгэцийн цэс — burger-оос тойрог хэлбэрээр дэлгэгдэнэ */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 96px 7vw 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(255, 90, 31, 0.18), transparent 55%),
+      #0d0d0e;
+    clip-path: circle(0px at calc(100% - 42px) 42px);
+    visibility: hidden;
+    transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.7s;
+  }
+
+  html.nav-open .mobile-nav {
+    clip-path: circle(150% at calc(100% - 42px) 42px);
+    visibility: visible;
+    transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+  }
+
+  .mnav-links {
+    margin: auto 0;
+  }
+
+  .mnav-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+    font-family: "Stick No Bills", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--orange);
+  }
+
+  .mnav-label::after {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .mnav-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: "Stick No Bills", sans-serif;
+    font-size: clamp(34px, 8vw, 56px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    color: #e8e8e8;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.3s, transform 0.3s, color 0.3s;
+  }
+
+  .mnav-links a em {
+    min-width: 28px;
+    font-style: normal;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+  }
+
+  .mnav-links a:hover,
+  .mnav-links a:active {
+    color: var(--orange);
+  }
+
+  /* Холбоосууд нэг нэгээрээ дээш гарч ирнэ */
+  html.nav-open .mnav-links a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+  }
+
+  html.nav-open .mnav-links a:nth-child(2) { transition-delay: 0.20s, 0.20s, 0s; }
+  html.nav-open .mnav-links a:nth-child(3) { transition-delay: 0.25s, 0.25s, 0s; }
+  html.nav-open .mnav-links a:nth-child(4) { transition-delay: 0.30s, 0.30s, 0s; }
+  html.nav-open .mnav-links a:nth-child(5) { transition-delay: 0.35s, 0.35s, 0s; }
+  html.nav-open .mnav-links a:nth-child(6) { transition-delay: 0.40s, 0.40s, 0s; }
+  html.nav-open .mnav-links a:nth-child(7) { transition-delay: 0.45s, 0.45s, 0s; }
+
+  .mnav-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+    font-family: "Stick No Bills", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: #8a8a8a;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  html.nav-open .mnav-foot {
+    opacity: 1;
+    transition: opacity 0.6s 0.5s;
+  }
+
+  .mnav-foot a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mnav-social {
+    display: flex;
+    gap: 10px;
+  }
+
+  .mnav-social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-size: 18px;
+    color: var(--gray);
+  }
+
+
+  /* ===== Хамтдаа ашиглах ===== */
+
+  .eyebrow {
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .eyebrow::after {
+    width: 40px;
+  }
+
+  .section-title {
+    margin-bottom: 20px;
+    font-size: clamp(56px, 12vw, 96px);
+  }
+
+  .bg-number {
+    font-size: 62vw;
+  }
+
+  /* Агуулга урт болсон тул слайд бүр өндрөөрөө сунана */
+  .desktop1,
+  .desktop2,
+  .desktop3,
+  .desktop5 {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .desktop4 {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .desktop2,
+  .desktop3,
+  .desktop5 {
+    box-sizing: border-box;
+    padding: 110px 7vw 90px;
+  }
+
+  @keyframes pulse-m {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(255, 90, 31, 0); }
+  }
+
+
+  /* ===== Слайд 1 ===== */
+
+  .desktop1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      linear-gradient(180deg, transparent 45%, rgba(13, 13, 14, 0.85) 100%),
+      radial-gradient(ellipse at center, transparent 50%, #000 100%),
+      #1E1F21 url("back1.png") right top / auto 100% no-repeat;
+  }
+
+  .title {
+    margin-top: 14vh;
+    padding-left: 4vw;
+    transform: rotate(-30deg);
+  }
+
+  .maintxt {
+    margin: 0;
+    font-size: 22vw;
+  }
+
+  .porttxt {
+    margin: -2.5vw 0 0;
+    font-size: 13vw;
+  }
+
+  .who {
+    margin: 0 7vw 12vh auto;
+    transform: none;
+  }
+
+  .name {
+    font-size: clamp(34px, 8vw, 68px);
+  }
+
+  .developer {
+    font-size: clamp(13px, 2.6vw, 20px);
+    letter-spacing: 0.1em;
+  }
+
+
+  /* ===== Слайд 2 — About ===== */
+
+  .desktop2 {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    --trail-angle: -18deg;
+  }
+
+  .about-left {
+    margin: 0;
+    max-width: 640px;
+  }
+
+  .aboutme {
+    padding-left: 16px;
+    font-size: clamp(16px, 2.4vw, 20px);
+  }
+
+  .stats {
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .stat {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 180px;
+  }
+
+  .stat strong {
+    font-size: clamp(40px, 8vw, 60px);
+  }
+
+  .stat small {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* Онгоцны мөр: текстийн доор, дэлгэцийн өргөнөөр */
+  .skills {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: center;
+    width: min(100%, 560px);
+    margin: 96px 0 40px;
+    padding-right: 28px;
+    transform-origin: center;
+  }
+
+  .skill {
+    width: 46px;
+    height: 46px;
+    font-size: 21px;
+  }
+
+  .skill:hover {
+    box-shadow: 0 0 0 5px rgba(255, 90, 31, 0.15);
+  }
+
+  .skill::after {
+    top: calc(100% + 6px);
+    font-size: 11px;
+  }
+
+
+  /* ===== Слайд 3 — Education ===== */
+
+  .edu-wrap {
+    margin: 0;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    left: 5px;
+    top: 28px;
+    bottom: 40px;
+  }
+
+  .t-item {
+    margin-bottom: 14px;
+    padding: 18px 20px;
+    border-radius: 14px;
+  }
+
+  .t-item::before {
+    left: -30px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .t-item.current::before {
+    animation-name: pulse-m;
+  }
+
+  .t-year {
+    font-size: 15px;
+  }
+
+  .t-school {
+    margin: 4px 0 2px;
+    font-size: clamp(19px, 3vw, 24px);
+  }
+
+  .t-degree {
+    font-size: 15px;
+  }
+
+  .tags {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tags span {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .pivot {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+
+  /* ===== Слайд 4 — Experience (хэвтээ гүйлгээ хэвээрээ) ===== */
+
+  .exp-track {
+    gap: 40px;
+    padding: 0 7vw;
+  }
+
+  .exp-intro {
+    width: min(78vw, 420px);
+  }
+
+  .exp-lead {
+    max-width: none;
+    font-size: clamp(16px, 2.4vw, 20px);
+  }
+
+  .exp-hint {
+    gap: 10px;
+    margin-top: 28px;
+    font-size: 14px;
+  }
+
+  .exp-cards {
+    gap: 20px;
+    padding-top: 40px;
+  }
+
+  .exp-cards::before {
+    top: 5px;
+  }
+
+  .exp-card {
+    width: min(78vw, 400px);
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .exp-card.featured {
+    width: min(84vw, 460px);
+  }
+
+  .exp-card::before {
+    top: -40px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .exp-card.current::before {
+    animation-name: pulse-m;
+  }
+
+  .exp-year {
+    font-size: clamp(30px, 6vw, 44px);
+  }
+
+  .exp-num {
+    font-size: 14px;
+  }
+
+  .exp-company {
+    margin: 14px 0 4px;
+    font-size: clamp(20px, 3.4vw, 28px);
+  }
+
+  .exp-role {
+    font-size: 13px;
+  }
+
+  .exp-desc {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .exp-stat {
+    gap: 14px;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+  }
+
+  .exp-stat strong {
+    font-size: clamp(44px, 9vw, 64px);
+  }
+
+  .exp-stat small {
+    font-size: 12px;
+  }
+
+  .exp-progress {
+    left: 7vw;
+    right: 7vw;
+    bottom: 32px;
+  }
+
+
+  /* ===== Слайд 5 — Community ===== */
+
+  .desktop5 {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .comm-left {
+    margin: 0;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .comm-lead {
+    max-width: none;
+    padding-left: 16px;
+    font-size: clamp(16px, 2.4vw, 20px);
+  }
+
+  .comm-grid {
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .comm-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .comm-head {
+    font-size: 26px;
+  }
+
+  .eq {
+    gap: 3px;
+    height: 22px;
+  }
+
+  .eq i {
+    width: 4px;
+  }
+
+  .comm-title {
+    margin: 12px 0 8px;
+    font-size: 21px;
+  }
+
+  .comm-text {
+    font-size: 15px;
+  }
+
+  .comm-stats {
+    gap: 24px;
+  }
+
+  .comm-stats strong {
+    font-size: 36px;
+  }
+
+  .comm-stats small {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  .instruments {
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .instruments span {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .award {
+    gap: 10px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .award i {
+    margin-top: 3px;
+  }
+
+  /* Гитарын хүзүү: картуудын доор, хоёр талаараа дэлгэцээс гарна */
+  .fretboard {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 118%;
+    margin: 64px 0 0 -9%;
+    transform: rotate(-6deg);
+  }
+
+  .fb-ui {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 18px 0 0 10%;
+  }
+
+  .fb-hint {
+    font-size: 14px;
+  }
+
+  .sound-toggle {
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+
+  /* ===== Footer ===== */
+
+  .marquee {
+    margin: 56px -4vw 0;
+    padding: 10px 0;
+  }
+
+  .marquee-track {
+    font-size: clamp(34px, 8vw, 56px);
+  }
+
+  .marquee-track span {
+    padding: 0 16px;
+  }
+
+  .marquee-track b {
+    width: 10px;
+    height: 10px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 64px 7vw 40px;
+  }
+
+  .footer-text {
+    max-width: 520px;
+    padding-left: 16px;
+    font-size: clamp(16px, 2.4vw, 20px);
+  }
+
+  .contact-row {
+    grid-template-columns: 130px 1fr auto;
+    padding: 22px 12px;
+  }
+
+  .contact-label {
+    font-size: 13px;
+  }
+
+  .contact-value {
+    font-size: clamp(26px, 5vw, 40px);
+  }
+
+  .contact-icon {
+    font-size: 20px;
+  }
+
+  .footer-bar {
+    padding: 22px 7vw;
+    font-size: 13px;
+  }
+}
+
+
+/* ---------- ЗӨВХӨН ГАР УТАС (≤600px) ---------- */
+
+@media (max-width: 600px) {
+
+  .bg-number {
+    font-size: 72vw;
+  }
+
+  /* Слайд 1 */
+  .title {
+    margin-top: 17vh;
+    padding-left: 2vw;
+  }
+
+  .maintxt {
+    font-size: 27vw;
+  }
+
+  .porttxt {
+    margin-top: -3vw;
+    font-size: 16vw;
+  }
+
+  .who {
+    margin-bottom: 10vh;
+  }
+
+  /* Слайд 2 */
+  .stats {
+    gap: 14px;
+  }
+
+  .skills {
+    margin-top: 84px;
+    padding-right: 20px;
+  }
+
+  .skill {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  /* Слайд 5 — картууд нэг баганаар */
+  .comm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fretboard {
+    width: 130%;
+    margin: 56px 0 0 -15%;
+  }
+
+  .fb-ui {
+    margin-left: 13%;
+  }
+
+  /* Footer — шошго дээр, утга доор */
+  .contact-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label icon"
+      "value icon";
+    row-gap: 6px;
+    padding: 18px 8px;
+  }
+
+  .contact-label { grid-area: label; font-size: 12px; }
+  .contact-value { grid-area: value; }
+  .contact-icon  { grid-area: icon; }
+
+  .footer-bar {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .footer-bigname {
+    margin-bottom: -4vw;
+    font-size: 21vw;
+  }
+
+  /* Ачаалах дэлгэц */
+  .loader {
+    padding: 0 6vw 6vh 0;
+  }
+
+  .loader-count {
+    font-size: 30vw;
+  }
+
+  .loader-pct {
+    margin-bottom: 3vw;
+    font-size: 9vw;
+  }
+}
+
+
+/* ---------- Утсыг хэвтээ барьсан үед (намхан дэлгэц) ---------- */
+
+@media (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+
+  .section-title {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .desktop2,
+  .desktop3,
+  .desktop5 {
+    padding-top: 84px;
+    padding-bottom: 60px;
+  }
+
+  .title {
+    margin-top: 6vh;
+  }
+
+  .maintxt { font-size: 15vw; }
+  .porttxt { font-size: 9vw; }
+
+  .mnav-links a {
+    padding: 6px 0;
+    font-size: 30px;
+  }
+
+  .mobile-nav {
+    padding-top: 72px;
+  }
+
+  /* Experience картууд намхан дэлгэцэнд багтана */
+  .exp-cards {
+    padding-top: 30px;
+  }
+
+  .exp-card::before {
+    top: -30px;
+  }
+
+  .exp-card {
+    padding: 16px 20px;
+  }
+
+  .exp-year { font-size: 28px; }
+  .exp-company { margin-top: 8px; font-size: 20px; }
+  .exp-desc { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+  .exp-stat { margin-top: 10px; padding: 8px 14px; }
+  .exp-stat strong { font-size: 36px; }
+  .tags { margin-top: 8px; }
+  .exp-progress { bottom: 16px; }
 }
