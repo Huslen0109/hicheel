@@ -1,0 +1,78 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background-color: #3a0604;
+}
+
+.body > div {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+
+
+#s1 {
+  position: relative;
+  overflow: hidden;
+  background: url(red.jpg) center / contain no-repeat;
+}
+
+.header {
+  height: 100vh;
+}
+
+.statue {
+  position: absolute;
+  inset: 0;
+  background: url(red1.png) center / contain no-repeat;
+  z-index: 3;            
+  pointer-events: none;
+}
+
+
+
+.name,
+.port {
+  position: relative; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 350px;
+  line-height: 1;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.name {
+  color: white;
+  padding-top: 9%;
+  z-index: 4; 
+}
+
+.port {
+  z-index: 2; 
+}
+
+.circle {
+  position: absolute;
+  background-color: #023948;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1200px;
+  height: 1200px;
+  border: 2px solid #;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}

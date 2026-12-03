@@ -1,0 +1,18 @@
+/* body {
+  margin: 0;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slides {
+  background-color: #e6f8ff;
+}
+
+.slides > div {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+} */

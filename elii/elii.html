@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italian Brainrot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="elii.css">
+</head>
+<body>
+  <main class="slides">
+
+    <!-- ===== Нүүр слайд ===== -->
+    <section class="slide cover">
+      <h1 class="cover-title">ITALIAN<span>BRAINROT</span></h1>
+    </section>
+
+    <!-- ===== Дүрүүд (нэг слайдад нэг дүр) ===== -->
+    <section class="slide">
+      <img src="tralalero.jpg" alt="Tralalero Tralala">
+      <h2 class="name">Tralalero <span>Tralala</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="tung.jpg" alt="Tung Tung Tung Sahur">
+      <h2 class="name">Tung Tung Tung <span>Sahur</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="bombar.jpg" alt="Bombardiro Crocodilo">
+      <h2 class="name">Bombardiro <span>Crocodilo</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="balerina.jpg" alt="Ballerina Cappuccina">
+      <h2 class="name">Ballerina <span>Cappuccina</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="assassino.jpg" alt="Cappuccino Assassino">
+      <h2 class="name">Cappuccino <span>Assassino</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="lirili.jpg" alt="Lirilì Larilà">
+      <h2 class="name">Lirilì <span>Larilà</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="brr.jpg" alt="Brr Brr Patapim">
+      <h2 class="name">Brr Brr <span>Patapim</span></h2>
+    </section>
+
+    <section class="slide">
+      <img src="simpansi.jpg" alt="Chimpanzini Bananini">
+      <h2 class="name">Chimpanzini <span>Bananini</span></h2>
+    </section>
+
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+
+    /* ---------- Слайд дэлгэцэнд гарч ирэхэд зураг, нэр нь гарч ирнэ ---------- */
+    document.documentElement.classList.add('js');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.5 });
+
+    slides.forEach((slide) => observer.observe(slide));
+
+    /* ---------- Хулгана, гарын товчоор нэг нэг слайдаар удаан гүйлгэнэ ---------- */
+    const DURATION = 1200;   // мс. Их байх тусам удаан
+    let animating = false;
+
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    function scrollToY(targetY) {
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const startTime = performance.now();
+      animating = true;
+
+      function step(now) {
+        const t = Math.min((now - startTime) / DURATION, 1);
+        window.scrollTo(0, startY + distance * ease(t));
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(() => (animating = false), 300);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function go(direction) {
+      if (animating) return;
+      const current = Math.round(window.scrollY / window.innerHeight);
+      const next = Math.max(0, Math.min(slides.length - 1, current + direction));
+      if (next !== current) scrollToY(slides[next].offsetTop);
+    }
+
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      go(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+      if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+    });
+  </script>
+</body>
+</html>

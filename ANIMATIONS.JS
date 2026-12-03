@@ -22,14 +22,26 @@ if (typeof gsap === 'undefined' || typeof Lenis === 'undefined' || reduceMotion)
   document.fonts.ready.then(() => {
     const intro = heroIntro();
     playLoader(intro, lenis);
-    heroScrollOut();
-    aboutSection();
-    educationSection();
-    experienceSection();
-    communitySection();
+
+    // Scroll animation-ууд.
+    // Дэлгэц desktop ↔ таблет/утас хооронд солигдоход (цонх жижигрүүлэх, таблет эргүүлэх)
+    // GSAP бүгдийг нь цэвэрлээд шинэ хэмжээний CSS-ээр дахин үүсгэнэ.
+    // Үгүй бол desktop-ийн байрлал (translate, rotate) inline style болж үлдээд
+    // утасны CSS-ийг дарчихдаг — нэр дэлгэцээс гарч, гарчиг таслагддаг байсан.
+    const mm = gsap.matchMedia();
+    mm.add({ desktop: '(min-width: 1025px)', mobile: '(max-width: 1024px)' }, () => {
+      heroScrollOut();
+      aboutSection();
+      educationSection();
+      experienceSection();
+      communitySection();
+      footerSection();
+      bgNumbers();
+    });
+
+    // Эдгээр нь зөвхөн event listener — нэг л удаа холбоно
     guitarStrings();
-    footerSection();
-    bgNumbers();
+    phoneCopy();
     customCursor();
     magneticMenu();
   });
@@ -428,9 +440,12 @@ function footerSection() {
     stagger: 0.05,
     scrollTrigger: { trigger: '.footer-bar', start: 'top 95%' },
   });
+}
 
-  // Компьютер дээр утасны дугаар дээр дарвал хуулна (утсан дээр шууд залгана)
-  const phone = footer.querySelector('[data-copy]');
+
+/* ---------- 5е. Компьютер дээр утасны дугаар дээр дарвал хуулна (утсан дээр шууд залгана) ---------- */
+function phoneCopy() {
+  const phone = document.querySelector('.footer [data-copy]');
   phone.addEventListener('click', async (e) => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     e.preventDefault();
@@ -482,6 +497,11 @@ function customCursor() {
     gsap.set([dot, ring], { opacity: 1 });
     dotX(e.clientX); dotY(e.clientY);
     ringX(e.clientX); ringY(e.clientY);
+  });
+
+  // Хулгана цонхноос гарахад cursor нуугдана (ирмэг дээр гацаж үлдэхгүй)
+  document.documentElement.addEventListener('mouseleave', () => {
+    gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
   });
 
   // Линк, icon, card дээр очиход бөгж томорно

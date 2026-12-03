@@ -11,18 +11,15 @@
 </head>
 <body>
 
-  <!-- ========== Ачаалах дэлгэц (0% → 100%) ========== -->
   <div class="loader">
     <span class="loader-count">0</span><span class="loader-pct">%</span>
   </div>
   <!-- Аюулгүй байдал: JS ажиллахгүй бол 8 секундын дараа ачаалах дэлгэц өөрөө алга болно -->
   <script>setTimeout(() => document.querySelector('.loader')?.remove(), 8000);</script>
 
-  <!-- ========== Өөрийн cursor ========== -->
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
-  <!-- ========== Burger цэс (зөвхөн таблет, гар утсан дээр харагдана) ========== -->
   <button class="burger" type="button" aria-label="Цэс нээх" aria-expanded="false" aria-controls="mobile-nav">
     <span></span><span></span><span></span>
   </button>
@@ -68,7 +65,6 @@
       <a href="#contact" class="contact">CONTACT</a>
     </div>
 
-    <!-- ========== SLIDE 2 — ABOUT ========== -->
     <div class="desktop2" id="about">
       <div class="bg-number">01</div>
       <div class="about-left">
@@ -78,20 +74,16 @@
         <p class="aboutme">
           Өмнөговь аймгийн <b>Даланзадгад</b> сумын харьяат.
           Электроникийн инженерээр 3 жил суралцсаны дараа програм хангамж руу шилжиж,
-          одоо <b>Full-Stack хөгжүүлэгчээр</b> суралцаж байна.
-          <!-- Энэ өгүүлбэрийг өөрийнхөөрөө солиорой -->
-          Хэрэглэхэд ойлгомжтой, хурдан вэб бүтээх дуртай.
+          одоо <b>Full-Stack developer</b> мэргэжилээр суралцаж байна.
         </p>
 
         <div class="stats">
-          <!-- data-from: тоо хэдээс эхэлж гүйх вэ -->
           <div class="stat"><strong data-from="2000">2026</strong><small>Full-Stack</small></div>
           <div class="stat"><strong data-from="0">3</strong><small>жил инженерийн суурь</small></div>
           <div class="stat"><strong data-from="0">6</strong><small>технологи</small></div>
         </div>
       </div>
 
-      <!-- Онгоцны утаан мөр дээр сууна (зүүн доороос онгоц руу) -->
       <div class="skills">
         <span class="skill" data-name="HTML"><i class="fa-brands fa-html5"></i></span>
         <span class="skill" data-name="CSS"><i class="fa-brands fa-css3-alt"></i></span>
@@ -153,7 +145,7 @@
               <span class="exp-year">2021</span>
               <span class="exp-num">01</span>
             </div>
-            <h3 class="exp-company">Цагаан хад</h3>
+            <h3 class="exp-company">Өмнөговь Ханбогд сум</h3>
             <p class="exp-role">Улирлын ажилтан</p>
             <p class="exp-desc">Амралтынхаа үеэр очиж ажилласан анхны ажлын туршлага.</p>
             <div class="tags"><span>Анхны ажил</span></div>
@@ -187,10 +179,9 @@
         </div>
       </div>
 
-      <!-- Хэр зэрэг гүйлгэснийг харуулах зураас -->
       <div class="exp-progress"><span></span></div>
     </div>
-    <!-- ========== SLIDE 5 — COMMUNITY INVOLVEMENT (нийгмийн идэвх) ========== -->
+
     <div class="desktop5" id="community">
       <div class="bg-number">04</div>
 
@@ -229,7 +220,6 @@
         </div>
       </div>
 
-      <!-- Гитарын хүзүү: утсан дээгүүр хулганаа гүйлгэхэд чичирнэ -->
       <div class="fretboard">
         <svg viewBox="0 0 1000 260" aria-hidden="true">
           <rect class="fb-wood" x="0" y="10" width="1000" height="240" rx="6"/>
@@ -255,7 +245,7 @@
             <circle cx="970.2" cy="90" r="8"/>
             <circle cx="970.2" cy="170" r="8"/>
           </g>
-          <!-- data-freq: утас бүрийн нот (E A D G B E) -->
+
           <g class="fb-strings">
             <path class="string wound" data-freq="82.41"  d="M0 30 Q500 30 1000 30"   stroke-width="5"/>
             <path class="string wound" data-freq="110.00" d="M0 70 Q500 70 1000 70"   stroke-width="4.2"/>
@@ -330,7 +320,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.min.js"></script>
   <script src="ANIMATIONS.JS"></script>
 
-  <!-- ========== Burger цэс нээх / хаах ========== -->
   <script>
     (() => {
       const burger = document.querySelector('.burger');

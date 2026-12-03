@@ -1,0 +1,132 @@
+body {
+  margin: 0;
+  background: #0b2a3d;
+  font-family: 'Anton', Impact, sans-serif;
+  color: #ffffff;
+}
+
+
+/* ---------- Слайд бүр ---------- */
+
+.slide {
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6vw;
+  padding: 0 8vw;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b2a3d, #690722);
+}
+
+/* Зураг ээлжлэн зүүн, баруун талд гарна */
+.slide:nth-child(odd) {
+  flex-direction: row-reverse;
+}
+
+.slide img {
+  max-height: 70vh;
+  max-width: 42vw;
+  width: auto;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ---------- Нэр ---------- */
+
+.name {
+  margin: 0;
+  max-width: 40vw;
+  font-size: clamp(56px, 7vw, 150px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.name span {
+  display: block;           /* сүүлийн үг шинэ мөрөнд */
+  color: #E9A23B;
+}
+
+/* Зураг баруун талд байвал нэр нь зураг руугаа наалдана */
+.slide:nth-child(odd) .name {
+  text-align: right;
+}
+
+
+/* ---------- Нүүр слайд ---------- */
+
+.cover-title {
+  margin: 0;
+  font-size: clamp(80px, 14vw, 260px);
+  font-weight: 400;
+  line-height: 0.85;
+  text-align: center;
+}
+
+.cover-title span {
+  display: block;
+  color: #E9A23B;
+}
+
+
+/* ---------- Гарч ирэх хөдөлгөөн (JS ажиллавал) ---------- */
+
+.js .slide img,
+.js .slide .name,
+.js .cover-title {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .slide .name {
+  transition-delay: 0.15s;
+}
+
+.js .slide.is-visible img,
+.js .slide.is-visible .name,
+.js .slide.is-visible .cover-title {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------- Утас, таблет ---------- */
+
+/* Хуруугаар шудрахад слайд бүр дээр зогсоно */
+@media (hover: none) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  .slide {
+    scroll-snap-align: start;
+  }
+}
+
+/* Нарийн дэлгэцэнд зураг дээр, нэр доор */
+@media (max-width: 768px) {
+  .slide,
+  .slide:nth-child(odd) {
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 7vw;
+  }
+
+  .slide img {
+    max-width: 86vw;
+    max-height: 55vh;
+  }
+
+  .name,
+  .slide:nth-child(odd) .name {
+    max-width: none;
+    text-align: center;
+    font-size: clamp(40px, 11vw, 72px);
+  }
+}
