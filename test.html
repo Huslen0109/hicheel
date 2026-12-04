@@ -7,6 +7,14 @@
   <title>Document</title>
 </head>
 <body>
+  <div class="bar">
+    <a href="#s1">HOME</a>
+    <a href="#s2">ABOUT</a>
+    <a href="#s3">SKILLS</a>
+    <a href="#s4">PROJECTS</a>
+    <a href="#s5">CONTACT</a>
+  </div>
+
   <div class="body">
     <div class="slide" id="s1">
       <div class="header">
@@ -14,12 +22,36 @@
         <div class="port">PORTFOLIO</div>
       </div>
       <div class="statue"></div>
-      <div class="circle"></div>
     </div>
-    <div class="slide" id="s2"></div>
+
+    <div class="slide" id="s2">
+      <div class="about">
+        <div class="abouttxt top">ABOUT</div>
+        <div class="abouttxt bottom">ME</div>
+      </div>
+      <div class="statue"></div>
+    </div>
+
     <div class="slide" id="s3"></div>
     <div class="slide" id="s4"></div>
     <div class="slide" id="s5"></div>
   </div>
+
+  <script>
+    const links = document.querySelectorAll('.bar a');
+    const slides = document.querySelectorAll('.slide');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.6 });
+
+    slides.forEach(slide => observer.observe(slide));
+  </script>
 </body>
 </html>

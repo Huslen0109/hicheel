@@ -10,7 +10,37 @@ html {
 }
 
 body {
-  background-color: #3a0604;
+  background-color: #e9ecef;
+}
+
+.bar {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 30px;
+  padding: 5px 30px;
+  border: 2px solid #212529;
+  border-radius: 50px;
+}
+
+.bar a {
+  font-size: 25px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  color: #212529;
+  text-decoration: none;
+  transition: transform 0.4s ease-out, color 0.4s ease;
+}
+
+.bar a:hover {
+  color: #FB5607;
+  transform: scale(1.2);
+}
+
+.bar a.active {
+  color: #FB5607;
 }
 
 .body > div {
@@ -19,60 +49,69 @@ body {
   scroll-snap-stop: always;
 }
 
-
-
-#s1 {
+.slide {
   position: relative;
   overflow: hidden;
+}
+
+#s1 {
   background: url(red.jpg) center / contain no-repeat;
 }
 
-.header {
+.header,
+.about {
   height: 100vh;
+  padding-top: 75px;
+  box-sizing: border-box;
 }
 
 .statue {
   position: absolute;
   inset: 0;
   background: url(red1.png) center / contain no-repeat;
-  z-index: 3;            
+  z-index: 4;
   pointer-events: none;
 }
 
-
+#s2 .statue {
+  background: url(skills1.png) center bottom / auto 75% no-repeat;
+}
 
 .name,
-.port {
-  position: relative; 
+.port,
+.abouttxt {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
-  font-size: 350px;
-  line-height: 1;
+  line-height: 0.85;
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.name {
-  color: white;
-  padding-top: 9%;
-  z-index: 4; 
+.name,
+.abouttxt.top {
+  height: 400px;
+  font-size: 250px;
+  background-image: linear-gradient(to right, #FB5607, black);
+  z-index: 2;
 }
 
-.port {
-  z-index: 2; 
+.body > div:not(#s2) {
+  display: none;
 }
 
-.circle {
-  position: absolute;
-  background-color: #023948;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 1200px;
-  height: 1200px;
-  border: 2px solid #;
-  border-radius: 50%;
-  z-index: 1;
-  pointer-events: none;
+.port,
+.abouttxt.bottom {
+  font-size: 350px;
+  background-image: linear-gradient(to right, black, #FB5607);
+  z-index: 3;
 }
+
+.abouttxt {
+  justify-content: flex-start;
+  padding-left: 6vw;
+}
+
