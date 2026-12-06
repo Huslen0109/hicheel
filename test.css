@@ -10,7 +10,7 @@ html {
 }
 
 body {
-  background-color: #e9ecef;
+  background-color: black;
 }
 
 .bar {
@@ -99,14 +99,14 @@ body {
   z-index: 2;
 }
 
-.body > div:not(#s2) {
+/* .body > div:not(#s2) {
   display: none;
-}
+} */
 
 .port,
 .abouttxt.bottom {
   font-size: 350px;
-  background-image: linear-gradient(to right, black, #FB5607);
+  background-image: linear-gradient(to right, black, white);
   z-index: 3;
 }
 
