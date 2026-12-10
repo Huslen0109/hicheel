@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 · SW2026</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Фонтууд: Instrument Serif (налуу), Unbounded (том тоо), Inter (жижиг бичиг) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Three.js-г интернетээс (CDN) татна -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas class="webgl"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Мэндчилгээ: бичвэрийг эндээс өөрчилнө -->
+  <main class="greeting">
+    <div class="brand">
+      <span class="logo" role="img" aria-label="INDRA Cyber Institute"></span>
+      <span>INDRA Cyber Institute</span>
+    </div>
+    <p class="hny" data-split>Happy New Year</p>
+    <h1 class="year">2027</h1>
+    <div class="chip"><b>SW2026</b> CLASS</div>
+  </main>
+
+  <div class="grain"></div>
+  <div class="fade"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

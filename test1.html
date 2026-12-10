@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Yuji+Syuku&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="test1.css">
+</head>
+<body>
+
+
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="back.mp4" type="video/mp4">
+  </video>
+
+
+  <div class="slider">
+    <section class="slide" id="home">
+      <div class="title">
+        <p class="main">MAIN</p>
+        <p class="port">PORTFOLIO</p>
+      </div>
+    </section>
+
+    <section class="slide" id="about">
+      <span class="num">02</span>
+    </section>
+
+    <section class="slide" id="edu">
+      <span class="num">03</span>
+    </section>
+
+    <section class="slide" id="skills">
+      <span class="num">04</span>
+    </section>
+
+    <section class="slide" id="projects">
+      <span class="num">05</span>
+    </section>
+  </div>
+
+  <nav class="bar">
+    <a href="#home"><span class="jp">道</span>DŌ</a>
+    <a href="#about"><span class="jp">侍</span>RŌNIN</a>
+    <a href="#edu"><span class="jp">修行</span>SHUGYŌ</a>
+    <a href="#skills"><span class="jp">技</span>WAZA</a>
+    <a href="#projects"><span class="jp">巻物</span>SCROLLS</a>
+  </nav>
+
+  <script>
+    const slider = document.querySelector('.slider');
+    let isMoving = false;
+
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (isMoving) return;
+
+      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 10) return;
+
+      isMoving = true;
+      slider.scrollBy({ left: Math.sign(delta) * window.innerWidth, behavior: 'smooth' });
+      setTimeout(() => { isMoving = false; }, 800);
+    }, { passive: false });
+  </script>
+
+</body>
+</html>
