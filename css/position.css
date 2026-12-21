@@ -8,7 +8,7 @@ html{
 }
 body{
     min-height:5000px;
-    background-image:url("back.jpg"),url("back3.jpg");
+    background-image:url("../images/zurag/back.jpg"),url("../images/zurag/back3.jpg");
     background-size:contain,contain;
     background-repeat:no-repeat,no-repeat;
     background-position:top center,bottom center;
@@ -29,7 +29,7 @@ body{
     color:transparent;
     -webkit-text-stroke:6px white;
     font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    background-image:url("back.jpg");
+    background-image:url("../images/zurag/back.jpg");
     background-size:100% auto;
     background-position:top center;
     background-repeat:no-repeat;
@@ -140,11 +140,11 @@ body{
     transform:scale(1.1);
 }
 .earth{
-    background-image:url("earth.png");
+    background-image:url("../images/zurag/earth.png");
     filter:drop-shadow(0 0 25px rgba(80,160,255,.4));
 }
 .moon{
-    background-image:url("moon.png");
+    background-image:url("../images/zurag/moon.png");
     filter:drop-shadow(0 0 20px rgba(255,255,255,.25));
 }
 .small-earth{

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Slider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ===== ДЭЭД ХЭСЭГ (градиент өнгө энд солигдоно) ===== -->
+  <div class="top" id="top">
+
+    <!-- Header -->
+    <header class="header">
+      <a href="#" class="logo" aria-label="Нүүр">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <path d="M14 8c6 0 9 4 9 10v18c4-6 10-9 17-9 10 0 18 7 18 16s-8 15-18 15H18c-6 0-10-4-10-10V16c0-5 2-8 6-8z" fill="#fff"/>
+          <path d="M26 46c3-6 8-9 13-9 5 0 9 3 9 7s-4 6-9 6H28c-2 0-3-2-2-4z" fill="#111"/>
+        </svg>
+      </a>
+
+      <nav class="nav">
+        <a href="#">MOVIES</a>
+        <a href="#">PROFILE</a>
+        <a href="#">DRAMA</a>
+        <a href="#" class="active">HOME</a>
+      </nav>
+
+      <button class="search-btn" aria-label="Хайх">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ===== HERO SLIDER ===== -->
+    <!-- Зургаа images/ хавтсанд хийгээд src-г солино.
+         data-color = зураг ачаалагдахгүй үед (эсвэл файлаар шууд нээхэд) ашиглах нөөц өнгө -->
+    <section class="slider" id="slider">
+
+      <article class="slide" data-color="#1d4ed8">
+        <img src="images/THOR.jpg" alt="Thor">
+        <div class="slide-info">
+          <span class="imdb"><b>IMDb</b><em>6.2/10</em></span>
+          <h2>THOR: LOVE AND THUNDER</h2>
+          <dl>
+            <dt>Release date</dt><dd>July 8, 2022 (USA)</dd>
+            <dt>Running time</dt><dd>1h 59m</dd>
+            <dt>Distributed by</dt><dd><a href="#">Walt Disney Studios Motion Pictures</a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="slide" data-color="#7f1d1d">
+        <img src="images/BATMAN.jpg" alt="Batman">
+        <div class="slide-info">
+          <span class="imdb"><b>IMDb</b><em>7.8/10</em></span>
+          <h2>THE BATMAN</h2>
+          <dl>
+            <dt>Release date</dt><dd>March 4, 2022 (USA)</dd>
+            <dt>Running time</dt><dd>2h 56m</dd>
+            <dt>Distributed by</dt><dd><a href="#">Warner Bros. Pictures</a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="slide" data-color="#15803d">
+        <img src="images/HULK.jpg" alt="Hulk">
+        <div class="slide-info">
+          <span class="imdb"><b>IMDb</b><em>6.6/10</em></span>
+          <h2>THE INCREDIBLE HULK</h2>
+          <dl>
+            <dt>Release date</dt><dd>June 13, 2008 (USA)</dd>
+            <dt>Running time</dt><dd>1h 52m</dd>
+            <dt>Distributed by</dt><dd><a href="#">Universal Pictures</a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="slide" data-color="#4d7c0f">
+        <img src="images/DOOM.jpg" alt="Doctor Doom">
+        <div class="slide-info">
+          <span class="imdb"><b>IMDb</b><em>—/10</em></span>
+          <h2>AVENGERS: DOOMSDAY</h2>
+          <dl>
+            <dt>Release date</dt><dd>December 2026</dd>
+            <dt>Running time</dt><dd>TBA</dd>
+            <dt>Distributed by</dt><dd><a href="#">Walt Disney Studios Motion Pictures</a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="slide" data-color="#a16207">
+        <img src="images/LOKI.jpg" alt="Loki">
+        <div class="slide-info">
+          <span class="imdb"><b>IMDb</b><em>8.2/10</em></span>
+          <h2>LOKI</h2>
+          <dl>
+            <dt>Release date</dt><dd>June 9, 2021 (Disney+)</dd>
+            <dt>Running time</dt><dd>~50m / episode</dd>
+            <dt>Distributed by</dt><dd><a href="#">Disney+</a></dd>
+          </dl>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Цэгүүд (JS автоматаар үүсгэнэ) -->
+    <div class="dots" id="dots"></div>
+
+    <!-- ===== MARVEL'S ===== -->
+    <section class="row">
+      <h3 class="row-title">MARVEL'S</h3>
+      <div class="posters">
+        <div class="poster"><img src="images/marvel1.jpg" alt="Avengers: Endgame"></div>
+        <div class="poster"><img src="images/marvel2.jpg" alt="The Avengers"></div>
+        <div class="poster"><img src="images/marvel3.jpg" alt="Age of Ultron"></div>
+        <div class="poster"><img src="images/marvel4.jpg" alt="Infinity War"></div>
+        <div class="poster"><img src="images/marvel5.jpg" alt="Secret Wars"></div>
+        <div class="poster"><img src="images/marvel6.jpg" alt="Shang-Chi"></div>
+        <div class="poster"><img src="images/marvel7.jpg" alt="Multiverse of Madness"></div>
+      </div>
+    </section>
+
+  </div>
+  <!-- ===== /ДЭЭД ХЭСЭГ ===== -->
+
+  <!-- ===== DC ===== -->
+  <section class="row light">
+    <h3 class="row-title">DC</h3>
+    <div class="posters">
+      <div class="poster"><img src="images/dc1.jpg" alt="The Batman"></div>
+      <div class="poster"><img src="images/dc2.jpg" alt="Joker"></div>
+      <div class="poster"><img src="images/dc3.jpg" alt="Superman"></div>
+      <div class="poster"><img src="images/dc4.jpg" alt="Aquaman"></div>
+      <div class="poster"><img src="images/dc5.jpg" alt="Wonder Woman"></div>
+      <div class="poster"><img src="images/dc6.jpg" alt="The Flash"></div>
+      <div class="poster"><img src="images/dc7.jpg" alt="Shazam!"></div>
+    </div>
+  </section>
+
+  <!-- ===== DRAMA ===== -->
+  <section class="row light">
+    <h3 class="row-title">DRAMA</h3>
+    <div class="posters">
+      <div class="poster"><img src="images/drama1.jpg" alt="Drama 1"></div>
+      <div class="poster"><img src="images/drama2.jpg" alt="Drama 2"></div>
+      <div class="poster"><img src="images/drama3.jpg" alt="Drama 3"></div>
+      <div class="poster"><img src="images/drama4.jpg" alt="Drama 4"></div>
+      <div class="poster"><img src="images/drama5.jpg" alt="Drama 5"></div>
+      <div class="poster"><img src="images/drama6.jpg" alt="Drama 6"></div>
+      <div class="poster"><img src="images/drama7.jpg" alt="Drama 7"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>MOVIES</h4>
+        <p>Шилдэг кинонуудыг нэг дороос.</p>
+      </div>
+      <div>
+        <h4>Цэс</h4>
+        <a href="#">Home</a><a href="#">Movies</a><a href="#">Drama</a><a href="#">Profile</a>
+      </div>
+      <div>
+        <h4>Холбоо барих</h4>
+        <a href="#">info@movies.mn</a><a href="#">Facebook</a><a href="#">Instagram</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Бие даалтын ажил</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
